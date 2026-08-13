@@ -1,0 +1,576 @@
+/* 
+  SafeBoda homepage practice
+
+*/
+
+
+/* ====GENERAL == */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Main website colors */
+:root {
+  --orange: #ff7a00;
+  --orange-dark: #e96f00;
+  --light-orange: #fff1df;
+  --text-dark: #242424;
+  --text-grey: #707070;
+  --white: #ffffff;
+  --black: #000000;
+  --green: #00c896;
+  --border: #eeeeee;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-dark);
+  background-color: var(--white);
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+/* Keeps content aligned and centered */
+.container {
+  width: min(1400px, 92%);
+  margin: 0 auto;
+}
+
+
+/* ================= NAVIGATION BAR ================= */
+
+.navbar {
+  background-color: var(--white);
+  padding: 30px;
+  position: sticky;
+  z-index: 100;
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Logo styling */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--orange);
+  font-weight: 500;
+}
+
+.logo-symbol {
+  width: 50px;
+  height: 50px;
+  border: 5px solid var(--orange);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 50px;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.logo-text {
+  font-size: 60px;
+  font-weight: 600;
+}
+
+/* Menu links */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu a {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--text-grey);
+}
+
+.menu a.active,
+.menu a:hover {
+  color: var(--orange);
+}
+
+/* City switcher */
+.city-switcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.city {
+  background-color: #fff2e1;
+  color: var(--orange);
+  border-radius: 30px;
+  padding: 8px 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.active-city {
+  border: 2px solid var(--orange);
+  background-color: var(--white);
+}
+
+/* Download button */
+.download-btn {
+  border: 2px solid var(--orange);
+  color: var(--orange);
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 10px;
+  letter-spacing: 5px;
+  transition: 0.3s ease;
+}
+
+.download-btn:hover {
+  background-color: var(--orange);
+  color: var(--white);
+}
+
+
+/* ================= HERO SECTION ================= */
+
+.hero {
+  min-height: 720px;
+  background: linear-gradient(to bottom, #ffffff 0%, #ffffff 28%, #ffe3bd 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Faint city skyline effect */
+.hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 210px;
+  height: 170px;
+  background:
+    linear-gradient(to top, rgba(255, 122, 0, 0.09), rgba(255, 122, 0, 0));
+  opacity: 0.8;
+}
+
+/* Small building blocks for skyline */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 260px;
+  height: 120px;
+  background-image:
+    linear-gradient(to top, rgba(255, 122, 0, 0.08) 70%, transparent 70%),
+    linear-gradient(to top, rgba(255, 122, 0, 0.08) 40%, transparent 40%),
+    linear-gradient(to top, rgba(255, 122, 0, 0.08) 90%, transparent 90%);
+  background-size: 120px 120px, 180px 120px, 250px 120px;
+  background-position: 0 0, 60px 0, 140px 0;
+  background-repeat: repeat-x;
+}
+
+/* Main hero layout */
+.hero-content {
+  min-height: 720px;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Left text */
+.hero-text-box {
+  padding-top: 80px;
+}
+
+.hero-text-box h1 {
+  color: var(--orange);
+  font-size: 48px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+  font-weight: 900;
+}
+
+.hero-text-box p {
+  max-width: 690px;
+  font-size: 24px;
+  line-height: 1.35;
+  color: var(--text-dark);
+  margin-bottom: 56px;
+}
+
+.hero-text-box h3 {
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+/* App store buttons */
+.app-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.store-button {
+  width: 238px;
+  height: 67px;
+  background-color: var(--black);
+  color: var(--white);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 18px;
+}
+
+.store-button span {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.store-button small {
+  display: block;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.store-button strong {
+  display: block;
+  font-size: 27px;
+  line-height: 1.1;
+}
+
+.play-icon {
+  color: #00d26a;
+}
+
+.apple-icon {
+  color: var(--white);
+}
+
+/* Right hero image */
+.hero-image-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 130px;
+}
+
+.hero-image-box img {
+  width: min(100%, 850px);
+  display: block;
+  object-fit: contain;
+  transform: translateX(20px);
+}
+
+
+/* ================= SERVICES SECTION ================= */
+
+.services {
+  padding: 90px 0;
+  background-color: var(--white);
+}
+
+.section-title {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 45px;
+}
+
+.section-title h2 {
+  font-size: 40px;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.section-title p {
+  font-size: 18px;
+  color: var(--text-grey);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 35px 25px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+}
+
+.service-icon {
+  width: 70px;
+  height: 70px;
+  background-color: var(--light-orange);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  border-radius: 20px;
+  font-size: 34px;
+}
+
+.service-card h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  color: var(--text-grey);
+}
+
+
+/* ================= BUSINESS SECTION ================= */
+
+.business {
+  padding: 90px 0;
+  background-color: #f9f9f9;
+}
+
+.business-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.business-card {
+  border-radius: 26px;
+  padding: 50px;
+  min-height: 330px;
+}
+
+.dark-card {
+  background-color: #111111;
+  color: var(--white);
+}
+
+.yellow-card {
+  background-color: var(--orange);
+  color: var(--white);
+}
+
+.business-card h2 {
+  font-size: 36px;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+.business-card p {
+  font-size: 18px;
+  margin-bottom: 28px;
+}
+
+.business-card a {
+  display: inline-block;
+  background-color: var(--white);
+  color: var(--text-dark);
+  padding: 13px 24px;
+  border-radius: 30px;
+  font-weight: 800;
+}
+
+
+/* ================= FOOTER ================= */
+
+.footer {
+  background-color: #111111;
+  color: var(--white);
+  padding: 70px 0 0;
+}
+
+.footer-grid {
+  width: min(1400px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.footer-column p {
+  color: #cccccc;
+  margin-bottom: 8px;
+}
+
+.footer h2 {
+  color: var(--orange);
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.footer h3 {
+  color: var(--orange);
+  margin-bottom: 18px;
+}
+
+.footer p,
+.footer a {
+  color: #cccccc;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.footer a:hover {
+  color: var(--orange);
+}
+
+.footer-bottom {
+  margin-top: 50px;
+  border-top: 1px solid #333333;
+  text-align: center;
+  padding: 20px;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+/* For medium screens like tablets */
+@media (max-width: 1100px) {
+  .nav-content {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .menu {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 60px 0;
+  }
+
+  .hero-text-box {
+    padding-top: 20px;
+  }
+
+  .hero-text-box p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .app-buttons {
+    justify-content: center;
+  }
+
+  .hero-image-box {
+    padding-top: 40px;
+  }
+
+  .hero-image-box img {
+    transform: none;
+    width: min(100%, 780px);
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .business-grid,
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* For small screens like phones */
+@media (max-width: 700px) {
+  .navbar {
+    padding: 18px 0;
+  }
+
+  .logo-text {
+    font-size: 26px;
+  }
+
+  .logo-symbol {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+    border-width: 3px;
+  }
+
+  .menu,
+  .city-switcher {
+    display: none;
+  }
+
+  .download-btn {
+    padding: 13px 16px;
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-content {
+    min-height: auto;
+    padding: 55px 0 75px;
+  }
+
+  .hero-text-box h1 {
+    font-size: 42px;
+  }
+
+  .hero-text-box p {
+    font-size: 20px;
+    margin-bottom: 35px;
+  }
+
+  .app-buttons {
+    flex-direction: column;
+  }
+
+  .store-button {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .hero-image-box img {
+    width: 100%;
+  }
+
+  .services-grid,
+  .business-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .business-card {
+    padding: 35px;
+  }
+}
